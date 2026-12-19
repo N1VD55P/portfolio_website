@@ -31,7 +31,8 @@
                 <a href="#focus"><span class="nav-num">01</span> Focus</a>
                 <a href="#environment"><span class="nav-num">02</span> Env</a>
                 <a href="#work"><span class="nav-num">03</span> Work</a>
-                <a href="#contact"><span class="nav-num">04</span> Contact</a>
+                <a href="#activity"><span class="nav-num">04</span> Activity</a>
+                <a href="#contact"><span class="nav-num">05</span> Contact</a>
                 <button id="cmd-trigger" class="cmd-trigger" type="button" aria-haspopup="dialog" aria-controls="cmd-palette" title="Open command palette ( / )">
                     <kbd>/</kbd>
                 </button>
@@ -76,7 +77,7 @@
                         <span class="note-toggle mono" aria-hidden="true">+</span>
                     </summary>
                     <div class="note-body">
-                        <p>Memory layout, scheduling, filesystems, and why something works the way it does at the syscall level. I like reading docs first and guessing second.</p>
+                        <p>If an abstraction breaks and I can't trace it down to the OS, it bothers me. I'd rather spend an hour reading the man page than ten minutes pasting a guess.</p>
                     </div>
                 </details>
 
@@ -87,7 +88,7 @@
                         <span class="note-toggle mono" aria-hidden="true">+</span>
                     </summary>
                     <div class="note-body">
-                        <p>Less movie-hacker green rain, more threat modeling, sane defaults, least privilege, and understanding how small assumptions turn into real vulnerabilities.</p>
+                        <p>Real security is boring in the best way: fewer assumptions, tighter defaults, and knowing how a service behaves when someone actually tries to abuse it.</p>
                     </div>
                 </details>
 
@@ -98,7 +99,7 @@
                         <span class="note-toggle mono" aria-hidden="true">+</span>
                     </summary>
                     <div class="note-body">
-                        <p>Measuring before optimizing. Profiling bottlenecks, cutting unnecessary allocations, and respecting the user's CPU and battery.</p>
+                        <p>Fast hardware shouldn't be an excuse for sloppy software. Measure first, cut the waste, and stop making fans spin for a static page.</p>
                     </div>
                 </details>
 
@@ -109,7 +110,7 @@
                         <span class="note-toggle mono" aria-hidden="true">+</span>
                     </summary>
                     <div class="note-body">
-                        <p>Running models locally, inspecting quantization trade-offs, latency, and practical tooling—without sending every prompt to someone else's server.</p>
+                        <p>Cloud APIs are convenient, sure—but running quantized models locally teaches you far more about latency, memory limits, and what actually fits on real hardware.</p>
                     </div>
                 </details>
             </div>
@@ -285,10 +286,24 @@
             </div>
         </section>
 
+        <!-- Stage 4b: Live Evidence (Recent GitHub Activity) -->
+        <section id="activity" class="section-wrap border-top">
+            <div class="section-head">
+                <span class="section-num mono">04 /</span>
+                <h2>Recent activity</h2>
+            </div>
+            <p class="section-intro">
+                Pulled live from <a class="inline-link" href="https://github.com/N1VD55P" target="_blank" rel="noopener noreferrer">github.com/N1VD55P</a> — latest commits and updated repos.
+            </p>
+            <ul id="activity-feed" class="activity-feed mono" aria-live="polite">
+                <li class="activity-row muted">Loading latest GitHub activity&hellip;</li>
+            </ul>
+        </section>
+
         <!-- Stage 5: Connection -->
         <section id="contact" class="section-wrap border-top contact-section">
             <div class="section-head">
-                <span class="section-num mono">04 /</span>
+                <span class="section-num mono">05 /</span>
                 <h2>Say hello</h2>
             </div>
             <p class="section-intro">
@@ -325,7 +340,8 @@
             <li><button type="button" data-jump="#focus">01 / Focus &amp; Interests</button></li>
             <li><button type="button" data-jump="#environment">02 / Environment &amp; Philosophy</button></li>
             <li><button type="button" data-jump="#work">03 / Engineering Logs</button></li>
-            <li><button type="button" data-jump="#contact">04 / Contact</button></li>
+            <li><button type="button" data-jump="#activity">04 / Recent Activity</button></li>
+            <li><button type="button" data-jump="#contact">05 / Contact</button></li>
             <li><button type="button" data-action="copy-email">Action: Copy Email</button></li>
         </ul>
     </dialog>

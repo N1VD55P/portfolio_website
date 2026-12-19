@@ -510,6 +510,54 @@ h2 {
     font-size: 0.9rem;
 }
 
+/* Recent GitHub Activity */
+.activity-feed {
+    list-style: none;
+    border-top: 1px solid var(--border);
+}
+
+.activity-row {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr auto;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.95rem 0.25rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.8rem;
+}
+
+.activity-date {
+    color: var(--accent);
+}
+
+.activity-text {
+    color: var(--text);
+}
+
+.activity-text a {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-strong);
+}
+
+.activity-text a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.activity-type {
+    color: var(--muted);
+    font-size: 0.72rem;
+    white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+    .activity-row {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+}
+
 /* Contact & Footer */
 .copy-status {
     margin-top: 1rem;

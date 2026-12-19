@@ -138,6 +138,100 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
+// Live GitHub Activity (latest public events, with repo fallback)
+const activityFeed = document.getElementById('activity-feed');
+
+function formatDate(iso) {
+    if (!iso) return '—';
+    return new Date(iso).toLocaleDateString(undefined, {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+    });
+}
+
+function renderActivityRow(dateText, nodes, label) {
+    const li = document.createElement('li');
+    li.className = 'activity-row';
+
+    const dateSpan = document.createElement('span');
+    dateSpan.className = 'activity-date';
+    dateSpan.textContent = dateText;
+
+    const textSpan = document.createElement('span');
+    textSpan.className = 'activity-text';
+    nodes.forEach((node) => {
+        textSpan.appendChild(typeof node === 'string' ? document.createTextNode(node) : node);
+    });
+
+    const typeSpan = document.createElement('span');
+    typeSpan.className = 'activity-type';
+    typeSpan.textContent = label;
+
+    li.append(dateSpan, textSpan, typeSpan);
+    return li;
+}
+
+function makeRepoLink(text, url) {
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = text;
+    return a;
+}
+
+async function loadGitHubActivity() {
+    if (!activityFeed) return;
+    try {
+        const res = await fetch('https://api.github.com/users/N1VD55P/events/public?per_page=10');
+        if (!res.ok) throw new Error('events unavailable');
+        const events = await res.json();
+        const items = events.slice(0, 5);
+        if (!items.length) throw new Error('no events');
+
+        activityFeed.innerHTML = '';
+        items.forEach((ev) => {
+            const repo = ev.repo?.name || 'N1VD55P';
+            const repoUrl = `https://github.com/${repo}`;
+            const date = formatDate(ev.created_at);
+            let nodes = ['Updated ', makeRepoLink(repo, repoUrl)];
+            let tag = ev.type.replace('Event', '').toLowerCase();
+
+            if (ev.type === 'PushEvent') {
+                const commits = ev.payload?.commits || [];
+                const latest = commits[commits.length - 1]?.message?.split('\n')[0];
+                nodes = latest
+                    ? [makeRepoLink(repo, repoUrl), ` — ${latest}`]
+                    : ['Pushed to ', makeRepoLink(repo, repoUrl)];
+                tag = 'commit';
+            } else if (ev.type === 'CreateEvent') {
+                nodes = [`Created ${ev.payload?.ref_type || 'ref'} in `, makeRepoLink(repo, repoUrl)];
+                tag = 'create';
+            } else if (ev.type === 'WatchEvent') {
+                nodes = ['Starred ', makeRepoLink(repo, repoUrl)];
+                tag = 'star';
+            } else if (ev.type === 'ForkEvent') {
+                nodes = ['Forked ', makeRepoLink(repo, repoUrl)];
+                tag = 'fork';
+            }
+
+            activityFeed.appendChild(renderActivityRow(date, nodes, tag));
+        });
+    } catch {
+        activityFeed.innerHTML = '';
+        activityFeed.appendChild(
+            renderActivityRow(
+                'offline',
+                ['Could not fetch live feed right now. View latest commits on ', makeRepoLink('github.com/N1VD55P', 'https://github.com/N1VD55P')],
+                'github'
+            )
+        );
+    }
+}
+
+loadGitHubActivity();
+
 // Console greeting for curious engineers
 console.log(
     '%cnavdeep.dev %c— plain HTML, CSS & JS. No bloat, no trackers.',
