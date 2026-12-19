@@ -123,21 +123,18 @@ button, a, input, textarea {
     width: 100%;
     height: calc(100vh - var(--taskbar-h));
     overflow: hidden;
-    background: radial-gradient(circle at 50% 45%, #1A1917 0%, #0A0A0A 68%);
+    background-color: #0A0A0A;
+    background-image:
+        linear-gradient(rgba(10, 10, 10, 0.28), rgba(10, 10, 10, 0.28)),
+        url("drive-download-20261219T170935Z-1-001/aurora-cabin-snowfall-1920x1080.gif");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
-/* Perspective Grid */
+/* Perspective Grid (hidden so animated GIF wallpaper stays clear) */
 .grid-horizon {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 46%;
-    overflow: hidden;
-    perspective: 360px;
-    pointer-events: none;
-    border-top: 2px solid var(--pink);
-    box-shadow: 0 -2px 20px rgba(234, 230, 223, 0.12);
+    display: none;
 }
 
 .grid-plane {
