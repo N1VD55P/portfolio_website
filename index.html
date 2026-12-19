@@ -3,38 +3,358 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Under Construction</title>
+    <title>PORTFOLIO_OS v1.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <h1 class="title">WEBSITE UNDER CONSTRUCTION</h1>
-        <p class="subtitle">Please wait for a few days</p>
-        
-        <div class="countdown">
-            <div class="time-box">
-                <span class="number" id="days">7</span>
-                <span class="label">Days</span>
-            </div>
-            <div class="time-box">
-                <span class="number" id="hours">00</span>
-                <span class="label">Hours</span>
-            </div>
-            <div class="time-box">
-                <span class="number" id="minutes">00</span>
-                <span class="label">Minutes</span>
-            </div>
-            <div class="time-box">
-                <span class="number" id="seconds">00</span>
-                <span class="label">Seconds</span>
-            </div>
-        </div>
+    <!-- CRT Scanline Overlay -->
+    <div class="scanlines" aria-hidden="true"></div>
 
-        <div class="message">
-            <p>I am working hard to bring you something amazing!</p>
+    <!-- Boot Screen -->
+    <div id="boot-screen" class="boot-screen" role="dialog" aria-label="Boot sequence">
+        <div class="boot-terminal">
+            <p class="boot-line">PORTFOLIO_OS v1.0 (C) 2026</p>
+            <p class="boot-line delay-1">INITIALIZING KERNEL... <span class="ok">[OK]</span></p>
+            <p class="boot-line delay-2">LOADING VAPORWAVE_UI.SYS... <span class="ok">[OK]</span></p>
+            <p class="boot-line delay-3">MOUNTING /HOME/PROJECTS... <span class="ok">[OK]</span></p>
+            <p class="boot-line delay-4">READY.<span class="cursor-blink">_</span></p>
+            <button id="skip-boot" class="boot-skip" type="button">[ CLICK OR PRESS ANY KEY TO ENTER ]</button>
         </div>
     </div>
+
+    <!-- Vaporwave Desktop -->
+    <main id="desktop" class="desktop" aria-label="Portfolio OS Desktop">
+        <!-- Animated Perspective Grid -->
+        <div class="grid-horizon" aria-hidden="true">
+            <div class="grid-plane"></div>
+        </div>
+
+        <!-- Desktop Icons -->
+        <nav class="desktop-icons" aria-label="Desktop shortcuts">
+            <button class="icon-btn" data-window="about" type="button">
+                <span class="icon-art" aria-hidden="true">
+                    <!-- Pixel Laptop SVG -->
+                    <svg viewBox="0 0 16 14" shape-rendering="crispEdges">
+                        <rect x="2" y="1" width="12" height="8" fill="#EAE6DF"/>
+                        <rect x="3" y="2" width="10" height="6" fill="#0A0A0A"/>
+                        <rect x="4" y="3" width="3" height="2" fill="#EAE6DF"/>
+                        <rect x="2" y="1" width="12" height="1" fill="#FFFFFF"/>
+                        <rect x="2" y="8" width="12" height="1" fill="#8A857E"/>
+                        <rect x="0" y="9" width="16" height="3" fill="#EAE6DF"/>
+                        <rect x="1" y="10" width="14" height="1" fill="#8A857E"/>
+                        <rect x="5" y="12" width="6" height="1" fill="#55524D"/>
+                    </svg>
+                </span>
+                <span class="icon-label">ABOUT.EXE</span>
+            </button>
+
+            <button class="icon-btn" data-window="projects" type="button">
+                <span class="icon-art" aria-hidden="true">
+                    <!-- Pixel Folder SVG -->
+                    <svg viewBox="0 0 16 14" shape-rendering="crispEdges">
+                        <rect x="1" y="2" width="5" height="2" fill="#EAE6DF"/>
+                        <rect x="1" y="4" width="14" height="9" fill="#EAE6DF"/>
+                        <rect x="2" y="5" width="12" height="1" fill="#FFFFFF"/>
+                        <rect x="7" y="3" width="7" height="1" fill="#8A857E"/>
+                        <rect x="1" y="12" width="14" height="1" fill="#8A857E"/>
+                        <rect x="14" y="4" width="1" height="9" fill="#8A857E"/>
+                    </svg>
+                </span>
+                <span class="icon-label">PROJECTS/</span>
+            </button>
+
+            <button class="icon-btn" data-window="resume" type="button">
+                <span class="icon-art" aria-hidden="true">
+                    <!-- Pixel Document / Scanner SVG -->
+                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <rect x="2" y="1" width="2" height="1" fill="#EAE6DF"/>
+                        <rect x="2" y="1" width="1" height="2" fill="#EAE6DF"/>
+                        <rect x="12" y="1" width="2" height="1" fill="#EAE6DF"/>
+                        <rect x="13" y="1" width="1" height="2" fill="#EAE6DF"/>
+                        <rect x="4" y="2" width="8" height="10" fill="#FFFFFF"/>
+                        <rect x="5" y="4" width="6" height="1" fill="#0A0A0A"/>
+                        <rect x="5" y="6" width="6" height="1" fill="#0A0A0A"/>
+                        <rect x="5" y="8" width="4" height="1" fill="#0A0A0A"/>
+                        <rect x="1" y="10" width="14" height="4" fill="#8A857E"/>
+                        <rect x="2" y="11" width="12" height="2" fill="#EAE6DF"/>
+                        <rect x="6" y="12" width="4" height="1" fill="#0A0A0A"/>
+                    </svg>
+                </span>
+                <span class="icon-label">RESUME.TXT</span>
+            </button>
+
+            <button class="icon-btn" data-window="contact" type="button">
+                <span class="icon-art" aria-hidden="true">
+                    <!-- Pixel Speech Bubble SVG -->
+                    <svg viewBox="0 0 16 14" shape-rendering="crispEdges">
+                        <rect x="1" y="1" width="14" height="9" fill="#EAE6DF"/>
+                        <rect x="2" y="2" width="12" height="1" fill="#FFFFFF"/>
+                        <rect x="4" y="10" width="3" height="2" fill="#EAE6DF"/>
+                        <rect x="4" y="12" width="1" height="1" fill="#EAE6DF"/>
+                        <rect x="4" y="5" width="2" height="2" fill="#0A0A0A"/>
+                        <rect x="7" y="5" width="2" height="2" fill="#0A0A0A"/>
+                        <rect x="10" y="5" width="2" height="2" fill="#0A0A0A"/>
+                        <rect x="14" y="1" width="1" height="9" fill="#8A857E"/>
+                        <rect x="1" y="9" width="14" height="1" fill="#8A857E"/>
+                    </svg>
+                </span>
+                <span class="icon-label">CONTACT.MSG</span>
+            </button>
+
+            <button class="icon-btn" data-window="welcome" type="button">
+                <span class="icon-art" aria-hidden="true">
+                    <!-- Pixel Readme Note SVG -->
+                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <rect x="3" y="1" width="8" height="14" fill="#EAE6DF"/>
+                        <rect x="11" y="3" width="2" height="12" fill="#EAE6DF"/>
+                        <rect x="11" y="1" width="2" height="2" fill="#8A857E"/>
+                        <rect x="5" y="4" width="6" height="1" fill="#0A0A0A"/>
+                        <rect x="5" y="6" width="6" height="1" fill="#0A0A0A"/>
+                        <rect x="5" y="8" width="5" height="1" fill="#0A0A0A"/>
+                        <rect x="5" y="10" width="6" height="1" fill="#0A0A0A"/>
+                    </svg>
+                </span>
+                <span class="icon-label">README.TXT</span>
+            </button>
+
+            <button class="icon-btn" data-window="archive" type="button">
+                <span class="icon-art" aria-hidden="true">
+                    <!-- Pixel Archive Disk SVG -->
+                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <rect x="2" y="2" width="12" height="12" fill="#EAE6DF"/>
+                        <rect x="4" y="2" width="7" height="5" fill="#0A0A0A"/>
+                        <rect x="5" y="3" width="2" height="3" fill="#8A857E"/>
+                        <rect x="4" y="9" width="8" height="5" fill="#FFFFFF"/>
+                        <rect x="5" y="11" width="6" height="1" fill="#0A0A0A"/>
+                        <rect x="13" y="2" width="1" height="12" fill="#8A857E"/>
+                        <rect x="2" y="13" width="12" height="1" fill="#8A857E"/>
+                    </svg>
+                </span>
+                <span class="icon-label">ARCHIVE.ZIP</span>
+            </button>
+        </nav>
+
+        <!-- Window: WELCOME.TXT (open by default) -->
+        <section class="window is-open is-active" id="win-welcome" data-win="welcome" style="top: 10%; left: 26%;">
+            <header class="window-bar">
+                <span class="window-title">WELCOME.TXT</span>
+                <div class="window-controls">
+                    <button class="win-btn" data-action="minimize" aria-label="Minimize">_</button>
+                    <button class="win-btn" data-action="maximize" aria-label="Maximize">□</button>
+                    <button class="win-btn" data-action="close" aria-label="Close">×</button>
+                </div>
+            </header>
+            <div class="window-body">
+                <p class="terminal-tag">&gt; SYSTEM STATUS: ONLINE</p>
+                <h1 class="hero-name">YOUR NAME</h1>
+                <p class="hero-role">Developer // Designer // Builder</p>
+                <p class="hero-copy">
+                    Welcome to my retro desktop portfolio. Click any icon on the desktop or use the Start menu below to explore my work, background, and resume.
+                </p>
+                <div class="btn-row">
+                    <button class="retro-btn primary" data-open="projects" type="button">OPEN PROJECTS/</button>
+                    <button class="retro-btn" data-open="contact" type="button">SAY HELLO</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Window: ABOUT.EXE -->
+        <section class="window" id="win-about" data-win="about" style="top: 14%; left: 30%;">
+            <header class="window-bar">
+                <span class="window-title">ABOUT.EXE</span>
+                <div class="window-controls">
+                    <button class="win-btn" data-action="minimize" aria-label="Minimize">_</button>
+                    <button class="win-btn" data-action="maximize" aria-label="Maximize">□</button>
+                    <button class="win-btn" data-action="close" aria-label="Close">×</button>
+                </div>
+            </header>
+            <div class="window-body">
+                <p class="terminal-tag">&gt; WHOAMI</p>
+                <p>
+                    I'm a creative developer who loves building fast, memorable web experiences with a mix of modern engineering and nostalgic aesthetics.
+                </p>
+                <h2 class="section-heading">TECH_STACK.DAT</h2>
+                <div class="skill-list">
+                    <div class="skill-item">
+                        <span>HTML / CSS / JS</span>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <span>REACT / NEXT.JS</span>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <span>NODE.JS / PYTHON</span>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 75%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <span>UI / PIXEL DESIGN</span>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 85%;"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Window: PROJECTS/ -->
+        <section class="window window-wide" id="win-projects" data-win="projects" style="top: 12%; left: 22%;">
+            <header class="window-bar">
+                <span class="window-title">C:\PORTFOLIO\PROJECTS\</span>
+                <div class="window-controls">
+                    <button class="win-btn" data-action="minimize" aria-label="Minimize">_</button>
+                    <button class="win-btn" data-action="maximize" aria-label="Maximize">□</button>
+                    <button class="win-btn" data-action="close" aria-label="Close">×</button>
+                </div>
+            </header>
+            <div class="window-body">
+                <p class="terminal-tag">&gt; DIR /W — 3 ITEMS FOUND</p>
+                <div class="project-grid">
+                    <article class="project-card">
+                        <div class="project-card-head">01_NEON_TRACKER</div>
+                        <p>A minimal habit and task tracker with keyboard-first navigation and local storage sync.</p>
+                        <div class="tag-row">
+                            <span class="tag">JS</span>
+                            <span class="tag">CSS</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="retro-link">LIVE &gt;</a>
+                            <a href="#" class="retro-link">GITHUB &gt;</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-card-head">02_SYNTH_BOARD</div>
+                        <p>Browser-based retro synth and beat pad built with the Web Audio API and pixel controls.</p>
+                        <div class="tag-row">
+                            <span class="tag">WEB AUDIO</span>
+                            <span class="tag">CANVAS</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="retro-link">LIVE &gt;</a>
+                            <a href="#" class="retro-link">GITHUB &gt;</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-card-head">03_PORTFOLIO_OS</div>
+                        <p>This very website — a draggable vaporwave OS desktop built with zero frameworks.</p>
+                        <div class="tag-row">
+                            <span class="tag">HTML</span>
+                            <span class="tag">VANILLA JS</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="retro-link">LIVE &gt;</a>
+                            <a href="#" class="retro-link">GITHUB &gt;</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Window: RESUME.TXT -->
+        <section class="window" id="win-resume" data-win="resume" style="top: 16%; left: 28%;">
+            <header class="window-bar">
+                <span class="window-title">RESUME.TXT</span>
+                <div class="window-controls">
+                    <button class="win-btn" data-action="minimize" aria-label="Minimize">_</button>
+                    <button class="win-btn" data-action="maximize" aria-label="Maximize">□</button>
+                    <button class="win-btn" data-action="close" aria-label="Close">×</button>
+                </div>
+            </header>
+            <div class="window-body">
+                <p class="terminal-tag">&gt; CAT RESUME.TXT</p>
+                <div class="resume-block">
+                    <h2 class="section-heading">EXPERIENCE</h2>
+                    <p><strong>Frontend Developer</strong> — Studio / Company (2024–Present)</p>
+                    <p class="muted">Built responsive web apps, interactive dashboards, and design systems.</p>
+                </div>
+                <div class="resume-block">
+                    <h2 class="section-heading">EDUCATION</h2>
+                    <p><strong>B.S. in Computer Science</strong> — University Name (2021–2025)</p>
+                </div>
+                <div class="btn-row">
+                    <a href="#" class="retro-btn primary">DOWNLOAD PDF</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Window: CONTACT.MSG -->
+        <section class="window" id="win-contact" data-win="contact" style="top: 18%; left: 32%;">
+            <header class="window-bar">
+                <span class="window-title">CONTACT.MSG</span>
+                <div class="window-controls">
+                    <button class="win-btn" data-action="minimize" aria-label="Minimize">_</button>
+                    <button class="win-btn" data-action="maximize" aria-label="Maximize">□</button>
+                    <button class="win-btn" data-action="close" aria-label="Close">×</button>
+                </div>
+            </header>
+            <div class="window-body">
+                <p class="terminal-tag">&gt; NEW MESSAGE</p>
+                <form id="contact-form" class="contact-form">
+                    <label>
+                        <span>FROM_NAME:</span>
+                        <input type="text" name="name" placeholder="Jane Doe" required>
+                    </label>
+                    <label>
+                        <span>REPLY_EMAIL:</span>
+                        <input type="email" name="email" placeholder="jane@example.com" required>
+                    </label>
+                    <label>
+                        <span>MESSAGE:</span>
+                        <textarea name="message" rows="3" placeholder="Let's build something cool..." required></textarea>
+                    </label>
+                    <button class="retro-btn primary" type="submit">SEND MESSAGE</button>
+                    <p id="form-status" class="form-status" aria-live="polite"></p>
+                </form>
+                <div class="social-row">
+                    <a href="#" class="retro-link">GITHUB</a>
+                    <a href="#" class="retro-link">LINKEDIN</a>
+                    <a href="mailto:hello@example.com" class="retro-link">EMAIL</a>
+                </div>
+            </div>
+        </section>
+        <!-- Window: ARCHIVE.ZIP -->
+        <section class="window" id="win-archive" data-win="archive" style="top: 15%; left: 34%;">
+            <header class="window-bar">
+                <span class="window-title">ARCHIVE.ZIP</span>
+                <div class="window-controls">
+                    <button class="win-btn" data-action="minimize" aria-label="Minimize">_</button>
+                    <button class="win-btn" data-action="maximize" aria-label="Maximize">□</button>
+                    <button class="win-btn" data-action="close" aria-label="Close">×</button>
+                </div>
+            </header>
+            <div class="window-body">
+                <p class="terminal-tag">&gt; LISTING EXPERIMENTS &amp; OLD BUILDS</p>
+                <div class="resume-block">
+                    <p><strong>2025_PIXEL_CLOCK.HTML</strong> <span class="muted">— 12 KB</span></p>
+                    <p><strong>2025_GRID_SHADERS.JS</strong> <span class="muted">— 24 KB</span></p>
+                    <p><strong>2024_FIRST_SITE.ZIP</strong> <span class="muted">— 180 KB</span></p>
+                </div>
+                <p class="muted">Swap these out with links to your experiments, prototypes, or screenshots.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Start Menu Popup -->
+    <div id="start-menu" class="start-menu" hidden>
+        <div class="start-menu-header">PORTFOLIO_OS</div>
+        <button type="button" data-open="welcome">README.TXT</button>
+        <button type="button" data-open="about">ABOUT.EXE</button>
+        <button type="button" data-open="projects">PROJECTS/</button>
+        <button type="button" data-open="resume">RESUME.TXT</button>
+        <button type="button" data-open="archive">ARCHIVE.ZIP</button>
+        <button type="button" data-open="contact">CONTACT.MSG</button>
+    </div>
+
+    <!-- Bottom Taskbar -->
+    <footer class="taskbar">
+        <button id="start-btn" class="start-btn" type="button">START</button>
+        <div id="taskbar-tabs" class="taskbar-tabs"></div>
+        <button id="sfx-toggle" class="sfx-btn" type="button" aria-pressed="true">SFX: ON</button>
+        <div id="clock" class="clock">00:00</div>
+    </footer>
 
     <script src="script.js"></script>
 </body>
