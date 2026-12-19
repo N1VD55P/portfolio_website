@@ -187,7 +187,9 @@ async function loadGitHubActivity() {
         const res = await fetch('https://api.github.com/users/N1VD55P/events/public?per_page=10');
         if (!res.ok) throw new Error('events unavailable');
         const events = await res.json();
-        const items = events.slice(0, 5);
+        const items = events
+            .filter((ev) => ev.type === 'PushEvent' || ev.type === 'CreateEvent')
+            .slice(0, 5);
         if (!items.length) throw new Error('no events');
 
         activityFeed.innerHTML = '';

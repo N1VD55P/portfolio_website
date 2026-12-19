@@ -7,9 +7,9 @@
     --border: #242320;
     --border-strong: #3A3833;
     --accent: #D4A373;
-    --font-display: 'Space Grotesk', system-ui, sans-serif;
-    --font-body: 'IBM Plex Sans', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --font-display: ui-sans-serif, system-ui, sans-serif;
+    --font-body: ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
     --max-w: 980px;
 }
 
@@ -659,6 +659,10 @@ h2 {
 @media (max-width: 720px) {
     .section-wrap {
         padding: 4rem 1.25rem;
+    }
+
+    .top-nav a {
+        display: none;
     }
 
     .env-grid,

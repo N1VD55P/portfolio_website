@@ -9,9 +9,6 @@
     <meta property="og:description" content="CSE student obsessed with what happens beneath the abstraction.">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#0B0B0C">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -45,10 +42,10 @@
         <section id="top" class="hero section-wrap">
             <p class="eyebrow mono">CSE STUDENT &middot; SYSTEMS &middot; DEFENSIVE SECURITY</p>
             <h1 class="hero-title">
-                Obsessed with what happens <span class="accent-underline">beneath</span> the abstraction.
+                Systems and security engineering, <span class="accent-underline">from the OS up.</span>
             </h1>
             <p class="hero-lead">
-                I study computer science, break down how Linux systems actually behave, tune things that feel slow, and experiment with local LLMs when I should probably be asleep.
+                Computer science student building defensive tools, privacy-focused local AI systems, and reproducible Linux environments.
             </p>
             <div class="hero-meta mono">
                 <span>CachyOS &middot; Neovim &middot; Zsh &middot; WezTerm</span>
@@ -172,7 +169,7 @@
                 <h2>Selected work &amp; engineering logs</h2>
             </div>
             <p class="section-intro">
-                Real repositories from <a class="inline-link" href="https://github.com/N1VD55P" target="_blank" rel="noopener noreferrer">github.com/N1VD55P</a>. Click any entry to expand notes and jump to the source.
+                Selected repositories with the problem, architecture, constraints, evidence, and tradeoffs made explicit.
             </p>
 
             <div class="logs-list">
@@ -183,22 +180,30 @@
                             <span class="log-tag">Defensive Security</span>
                         </div>
                         <h3 class="log-title">Airport-ATC-security-DoS-mitigation-tool</h3>
-                        <p class="log-one-liner">DoS mitigation tooling built around airport ATC communication security concepts.</p>
-                        <span class="log-expand mono">Expand notes &darr;</span>
+                        <p class="log-one-liner">A packet-level detection and quarantine tool that protects a simulated network service without blocking the core ATC link.</p>
+                        <span class="log-expand mono">Expand case study &darr;</span>
                     </summary>
                     <div class="log-body">
                         <dl class="log-dl">
                             <div>
-                                <dt class="mono">Focus</dt>
-                                <dd>Defensive security, availability protection, and DoS mitigation workflows.</dd>
+                                <dt class="mono">Problem</dt>
+                                <dd>Detect abnormal inbound traffic and apply a firewall quarantine while preserving TCP 4444 for the protected ATC service.</dd>
                             </div>
                             <div>
-                                <dt class="mono">Related Context</dt>
-                                <dd>Pairs with security attack-and-defense coursework (see forked <code>Airport-Communications-Security</code>).</dd>
+                                <dt class="mono">Architecture</dt>
+                                <dd>Python and Scapy sniffing, rate-based detection, OS firewall integration, SQLite audit logging, and a FastAPI dashboard.</dd>
                             </div>
                             <div>
-                                <dt class="mono">Source</dt>
-                                <dd><a class="inline-link mono" href="https://github.com/N1VD55P/Airport-ATC-security-DoS-mitigation-tool" target="_blank" rel="noopener noreferrer">github.com/N1VD55P/Airport-ATC-security-DoS-mitigation-tool &nearr;</a></dd>
+                                <dt class="mono">Evidence</dt>
+                                <dd>55 unit/integration tests and 47 live end-to-end checks pass in the repository audit trail.</dd>
+                            </div>
+                            <div>
+                                <dt class="mono">Constraint / tradeoff</dt>
+                                <dd>Per-IP blocking cannot stop spoofed-source or upstream link saturation; real Windows validation may require elevated privileges.</dd>
+                            </div>
+                            <div>
+                                <dt class="mono">Source &amp; demo</dt>
+                                <dd><a class="inline-link mono" href="https://github.com/N1VD55P/Airport-ATC-security-DoS-mitigation-tool" target="_blank" rel="noopener noreferrer">Repository and reproducible demo &nearr;</a></dd>
                             </div>
                         </dl>
                     </div>
@@ -208,21 +213,33 @@
                     <summary class="log-summary">
                         <div class="log-meta mono">
                             <span class="log-id">LOG_02</span>
-                            <span class="log-tag">TypeScript</span>
+                            <span class="log-tag">Local AI / Python</span>
                         </div>
-                        <h3 class="log-title">iot</h3>
-                        <p class="log-one-liner">TypeScript repository exploring IoT-related application logic and tooling.</p>
-                        <span class="log-expand mono">Expand notes &darr;</span>
+                        <h3 class="log-title">LocalRAG</h3>
+                        <p class="log-one-liner">A private document question-answering pipeline that keeps ingestion, retrieval, and local model inference on the user's computer.</p>
+                        <span class="log-expand mono">Expand case study &darr;</span>
                     </summary>
                     <div class="log-body">
                         <dl class="log-dl">
                             <div>
-                                <dt class="mono">Stack</dt>
-                                <dd>TypeScript</dd>
+                                <dt class="mono">Problem</dt>
+                                <dd>Ask grounded questions across local PDF, Word, Markdown, text, and presentation files without sending document content to a cloud API.</dd>
                             </div>
                             <div>
-                                <dt class="mono">Source</dt>
-                                <dd><a class="inline-link mono" href="https://github.com/N1VD55P/iot" target="_blank" rel="noopener noreferrer">github.com/N1VD55P/iot &nearr;</a></dd>
+                                <dt class="mono">Architecture</dt>
+                                <dd>A separate ingestion, retrieval, and generation pipeline: chunk documents, embed them, persist a vector index, retrieve relevant text, and pass it to a local LLM.</dd>
+                            </div>
+                            <div>
+                                <dt class="mono">Interfaces</dt>
+                                <dd>CLI for inspection and automation plus a Streamlit interface for document browsing and source previews.</dd>
+                            </div>
+                            <div>
+                                <dt class="mono">Constraint / tradeoff</dt>
+                                <dd>Local retrieval quality depends on chunking and embedding choices; the README explicitly lists chunk-size tuning and document parsing as future work.</dd>
+                            </div>
+                            <div>
+                                <dt class="mono">Source &amp; documentation</dt>
+                                <dd><a class="inline-link mono" href="https://github.com/N1VD55P/local_rag" target="_blank" rel="noopener noreferrer">Repository and architecture notes &nearr;</a></dd>
                             </div>
                         </dl>
                     </div>
@@ -232,57 +249,38 @@
                     <summary class="log-summary">
                         <div class="log-meta mono">
                             <span class="log-id">LOG_03</span>
-                            <span class="log-tag">Dart</span>
+                            <span class="log-tag">Linux / Developer Environment</span>
                         </div>
-                        <h3 class="log-title">quickcart</h3>
-                        <p class="log-one-liner">Cart-focused application repository written in Dart.</p>
-                        <span class="log-expand mono">Expand notes &darr;</span>
+                        <h3 class="log-title">dotfiles</h3>
+                        <p class="log-one-liner">A terminal-first environment configuration for Neovim, tmux, WezTerm, Zsh, and related Linux workflow tools.</p>
+                        <span class="log-expand mono">Expand case study &darr;</span>
                     </summary>
                     <div class="log-body">
                         <dl class="log-dl">
                             <div>
-                                <dt class="mono">Stack</dt>
-                                <dd>Dart</dd>
+                                <dt class="mono">Problem</dt>
+                                <dd>Make a terminal workspace reproducible, fast to inspect, and comfortable to repair after system changes.</dd>
+                            </div>
+                            <div>
+                                <dt class="mono">Implementation</dt>
+                                <dd>Lua and Shell configuration across Neovim, tmux, and WezTerm, backed by repository documentation and versioned settings.</dd>
+                            </div>
+                            <div>
+                                <dt class="mono">Engineering value</dt>
+                                <dd>Configuration changes are visible and reversible; the environment is documented and recoverable instead of being a machine-only setup.</dd>
+                            </div>
+                            <div>
+                                <dt class="mono">Constraint / tradeoff</dt>
+                                <dd>Tool-specific plugin and OS compatibility can change over time, so documentation and explicit setup steps matter.</dd>
                             </div>
                             <div>
                                 <dt class="mono">Source</dt>
-                                <dd><a class="inline-link mono" href="https://github.com/N1VD55P/quickcart" target="_blank" rel="noopener noreferrer">github.com/N1VD55P/quickcart &nearr;</a></dd>
+                                <dd><a class="inline-link mono" href="https://github.com/N1VD55P/dotfiles" target="_blank" rel="noopener noreferrer">Configuration repository &nearr;</a></dd>
                             </div>
                         </dl>
                     </div>
                 </details>
 
-                <details class="log-item">
-                    <summary class="log-summary">
-                        <div class="log-meta mono">
-                            <span class="log-id">LOG_04</span>
-                            <span class="log-tag">Python / Web</span>
-                        </div>
-                        <h3 class="log-title">Other Repositories</h3>
-                        <p class="log-one-liner">Smaller builds &amp; experiments including <code>Joe_project</code> (Python), <code>wecare</code> (EJS), and <code>bookreview</code> (JavaScript).</p>
-                        <span class="log-expand mono">Expand notes &darr;</span>
-                    </summary>
-                    <div class="log-body">
-                        <dl class="log-dl">
-                            <div>
-                                <dt class="mono">Joe_project</dt>
-                                <dd><a class="inline-link mono" href="https://github.com/N1VD55P/Joe_project" target="_blank" rel="noopener noreferrer">Python &nearr;</a></dd>
-                            </div>
-                            <div>
-                                <dt class="mono">wecare</dt>
-                                <dd><a class="inline-link mono" href="https://github.com/N1VD55P/wecare" target="_blank" rel="noopener noreferrer">EJS &nearr;</a></dd>
-                            </div>
-                            <div>
-                                <dt class="mono">bookreview</dt>
-                                <dd><a class="inline-link mono" href="https://github.com/N1VD55P/bookreview" target="_blank" rel="noopener noreferrer">JavaScript &nearr;</a></dd>
-                            </div>
-                            <div>
-                                <dt class="mono">Local AI Exploration (Fork)</dt>
-                                <dd><a class="inline-link mono" href="https://github.com/N1VD55P/gpt-all-local" target="_blank" rel="noopener noreferrer">gpt-all-local &nearr;</a></dd>
-                            </div>
-                        </dl>
-                    </div>
-                </details>
             </div>
         </section>
 
@@ -293,7 +291,7 @@
                 <h2>Recent activity</h2>
             </div>
             <p class="section-intro">
-                Pulled live from <a class="inline-link" href="https://github.com/N1VD55P" target="_blank" rel="noopener noreferrer">github.com/N1VD55P</a> — latest commits and updated repos.
+                Curated public GitHub commits and newly created work, filtered to keep stars and forks out of the engineering timeline.
             </p>
             <ul id="activity-feed" class="activity-feed mono" aria-live="polite">
                 <li class="activity-row muted">Loading latest GitHub activity&hellip;</li>
