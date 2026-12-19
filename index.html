@@ -3,359 +3,336 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PORTFOLIO_OS v1.0</title>
+    <title>Navdeep — Systems, Linux &amp; Engineering Notes</title>
+    <meta name="description" content="Computer Science Engineering student focused on systems engineering, defensive security, performance engineering, Linux, local AI, and open-source software.">
+    <meta property="og:title" content="Navdeep — Systems, Linux &amp; Engineering Notes">
+    <meta property="og:description" content="CSE student obsessed with what happens beneath the abstraction.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0B0B0C">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- CRT Scanline Overlay -->
-    <div class="scanlines" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Boot Screen -->
-    <div id="boot-screen" class="boot-screen" role="dialog" aria-label="Boot sequence">
-        <div class="boot-terminal">
-            <p class="boot-line">PORTFOLIO_OS v1.0 (C) 2026</p>
-            <p class="boot-line delay-1">INITIALIZING KERNEL... <span class="ok">[OK]</span></p>
-            <p class="boot-line delay-2">LOADING VAPORWAVE_UI.SYS... <span class="ok">[OK]</span></p>
-            <p class="boot-line delay-3">MOUNTING /HOME/PROJECTS... <span class="ok">[OK]</span></p>
-            <p class="boot-line delay-4">READY.<span class="cursor-blink">_</span></p>
-            <button id="skip-boot" class="boot-skip" type="button">[ CLICK OR PRESS ANY KEY TO ENTER ]</button>
+    <!-- 1px Scroll Progress Indicator -->
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Sticky Minimal Navigation -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#top" aria-label="Home">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>navdeep.dev</span>
+            </a>
+            <nav class="top-nav" aria-label="Primary navigation">
+                <a href="#focus"><span class="nav-num">01</span> Focus</a>
+                <a href="#environment"><span class="nav-num">02</span> Env</a>
+                <a href="#work"><span class="nav-num">03</span> Work</a>
+                <a href="#contact"><span class="nav-num">04</span> Contact</a>
+                <button id="cmd-trigger" class="cmd-trigger" type="button" aria-haspopup="dialog" aria-controls="cmd-palette" title="Open command palette ( / )">
+                    <kbd>/</kbd>
+                </button>
+            </nav>
         </div>
-    </div>
+    </header>
 
-    <!-- Vaporwave Desktop -->
-    <main id="desktop" class="desktop" aria-label="Portfolio OS Desktop">
-        <!-- Animated Perspective Grid -->
-        <div class="grid-horizon" aria-hidden="true">
-            <div class="grid-plane"></div>
-        </div>
-
-        <!-- Desktop Icons -->
-        <nav class="desktop-icons" aria-label="Desktop shortcuts">
-            <button class="icon-btn" data-window="about" type="button">
-                <span class="icon-art" aria-hidden="true">
-                    <!-- Pixel Laptop SVG -->
-                    <svg viewBox="0 0 16 14" shape-rendering="crispEdges">
-                        <rect x="2" y="1" width="12" height="8" fill="#EAE6DF"/>
-                        <rect x="3" y="2" width="10" height="6" fill="#0A0A0A"/>
-                        <rect x="4" y="3" width="3" height="2" fill="#EAE6DF"/>
-                        <rect x="2" y="1" width="12" height="1" fill="#FFFFFF"/>
-                        <rect x="2" y="8" width="12" height="1" fill="#8A857E"/>
-                        <rect x="0" y="9" width="16" height="3" fill="#EAE6DF"/>
-                        <rect x="1" y="10" width="14" height="1" fill="#8A857E"/>
-                        <rect x="5" y="12" width="6" height="1" fill="#55524D"/>
-                    </svg>
-                </span>
-                <span class="icon-label">ABOUT.EXE</span>
-            </button>
-
-            <button class="icon-btn" data-window="projects" type="button">
-                <span class="icon-art" aria-hidden="true">
-                    <!-- Pixel Folder SVG -->
-                    <svg viewBox="0 0 16 14" shape-rendering="crispEdges">
-                        <rect x="1" y="2" width="5" height="2" fill="#EAE6DF"/>
-                        <rect x="1" y="4" width="14" height="9" fill="#EAE6DF"/>
-                        <rect x="2" y="5" width="12" height="1" fill="#FFFFFF"/>
-                        <rect x="7" y="3" width="7" height="1" fill="#8A857E"/>
-                        <rect x="1" y="12" width="14" height="1" fill="#8A857E"/>
-                        <rect x="14" y="4" width="1" height="9" fill="#8A857E"/>
-                    </svg>
-                </span>
-                <span class="icon-label">PROJECTS/</span>
-            </button>
-
-            <button class="icon-btn" data-window="resume" type="button">
-                <span class="icon-art" aria-hidden="true">
-                    <!-- Pixel Document / Scanner SVG -->
-                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
-                        <rect x="2" y="1" width="2" height="1" fill="#EAE6DF"/>
-                        <rect x="2" y="1" width="1" height="2" fill="#EAE6DF"/>
-                        <rect x="12" y="1" width="2" height="1" fill="#EAE6DF"/>
-                        <rect x="13" y="1" width="1" height="2" fill="#EAE6DF"/>
-                        <rect x="4" y="2" width="8" height="10" fill="#FFFFFF"/>
-                        <rect x="5" y="4" width="6" height="1" fill="#0A0A0A"/>
-                        <rect x="5" y="6" width="6" height="1" fill="#0A0A0A"/>
-                        <rect x="5" y="8" width="4" height="1" fill="#0A0A0A"/>
-                        <rect x="1" y="10" width="14" height="4" fill="#8A857E"/>
-                        <rect x="2" y="11" width="12" height="2" fill="#EAE6DF"/>
-                        <rect x="6" y="12" width="4" height="1" fill="#0A0A0A"/>
-                    </svg>
-                </span>
-                <span class="icon-label">RESUME.TXT</span>
-            </button>
-
-            <button class="icon-btn" data-window="contact" type="button">
-                <span class="icon-art" aria-hidden="true">
-                    <!-- Pixel Speech Bubble SVG -->
-                    <svg viewBox="0 0 16 14" shape-rendering="crispEdges">
-                        <rect x="1" y="1" width="14" height="9" fill="#EAE6DF"/>
-                        <rect x="2" y="2" width="12" height="1" fill="#FFFFFF"/>
-                        <rect x="4" y="10" width="3" height="2" fill="#EAE6DF"/>
-                        <rect x="4" y="12" width="1" height="1" fill="#EAE6DF"/>
-                        <rect x="4" y="5" width="2" height="2" fill="#0A0A0A"/>
-                        <rect x="7" y="5" width="2" height="2" fill="#0A0A0A"/>
-                        <rect x="10" y="5" width="2" height="2" fill="#0A0A0A"/>
-                        <rect x="14" y="1" width="1" height="9" fill="#8A857E"/>
-                        <rect x="1" y="9" width="14" height="1" fill="#8A857E"/>
-                    </svg>
-                </span>
-                <span class="icon-label">CONTACT.MSG</span>
-            </button>
-
-            <button class="icon-btn" data-window="welcome" type="button">
-                <span class="icon-art" aria-hidden="true">
-                    <!-- Pixel Readme Note SVG -->
-                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
-                        <rect x="3" y="1" width="8" height="14" fill="#EAE6DF"/>
-                        <rect x="11" y="3" width="2" height="12" fill="#EAE6DF"/>
-                        <rect x="11" y="1" width="2" height="2" fill="#8A857E"/>
-                        <rect x="5" y="4" width="6" height="1" fill="#0A0A0A"/>
-                        <rect x="5" y="6" width="6" height="1" fill="#0A0A0A"/>
-                        <rect x="5" y="8" width="5" height="1" fill="#0A0A0A"/>
-                        <rect x="5" y="10" width="6" height="1" fill="#0A0A0A"/>
-                    </svg>
-                </span>
-                <span class="icon-label">README.TXT</span>
-            </button>
-
-            <button class="icon-btn" data-window="archive" type="button">
-                <span class="icon-art" aria-hidden="true">
-                    <!-- Pixel Archive Disk SVG -->
-                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
-                        <rect x="2" y="2" width="12" height="12" fill="#EAE6DF"/>
-                        <rect x="4" y="2" width="7" height="5" fill="#0A0A0A"/>
-                        <rect x="5" y="3" width="2" height="3" fill="#8A857E"/>
-                        <rect x="4" y="9" width="8" height="5" fill="#FFFFFF"/>
-                        <rect x="5" y="11" width="6" height="1" fill="#0A0A0A"/>
-                        <rect x="13" y="2" width="1" height="12" fill="#8A857E"/>
-                        <rect x="2" y="13" width="12" height="1" fill="#8A857E"/>
-                    </svg>
-                </span>
-                <span class="icon-label">ARCHIVE.ZIP</span>
-            </button>
-        </nav>
-
-        <!-- Window: WELCOME.TXT (open by default) -->
-        <section class="window is-open is-active" id="win-welcome" data-win="welcome" style="top: 10%; left: 26%;">
-            <header class="window-bar">
-                <span class="window-title">WELCOME.TXT</span>
-                <div class="window-controls">
-                    <button class="win-btn" data-action="minimize" aria-label="Minimize">_</button>
-                    <button class="win-btn" data-action="maximize" aria-label="Maximize">□</button>
-                    <button class="win-btn" data-action="close" aria-label="Close">×</button>
-                </div>
-            </header>
-            <div class="window-body">
-                <p class="terminal-tag">&gt; SYSTEM STATUS: ONLINE</p>
-                <h1 class="hero-name">YOUR NAME</h1>
-                <p class="hero-role">Developer // Designer // Builder</p>
-                <p class="hero-copy">
-                    Welcome to my retro desktop portfolio. Click any icon on the desktop or use the Start menu below to explore my work, background, and resume.
-                </p>
-                <div class="btn-row">
-                    <button class="retro-btn primary" data-open="projects" type="button">OPEN PROJECTS/</button>
-                    <button class="retro-btn" data-open="contact" type="button">SAY HELLO</button>
-                </div>
+    <main id="main">
+        <!-- Stage 1: Attention -->
+        <section id="top" class="hero section-wrap">
+            <p class="eyebrow mono">CSE STUDENT &middot; SYSTEMS &middot; DEFENSIVE SECURITY</p>
+            <h1 class="hero-title">
+                Obsessed with what happens <span class="accent-underline">beneath</span> the abstraction.
+            </h1>
+            <p class="hero-lead">
+                I study computer science, break down how Linux systems actually behave, tune things that feel slow, and experiment with local LLMs when I should probably be asleep.
+            </p>
+            <div class="hero-meta mono">
+                <span>CachyOS &middot; Neovim &middot; Zsh &middot; WezTerm</span>
+                <span class="sep" aria-hidden="true">/</span>
+                <span class="muted">last config edit: probably 12 minutes ago</span>
+            </div>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#work">Read engineering logs</a>
+                <a class="btn btn-ghost" href="#contact">Get in touch</a>
             </div>
         </section>
 
-        <!-- Window: ABOUT.EXE -->
-        <section class="window" id="win-about" data-win="about" style="top: 14%; left: 30%;">
-            <header class="window-bar">
-                <span class="window-title">ABOUT.EXE</span>
-                <div class="window-controls">
-                    <button class="win-btn" data-action="minimize" aria-label="Minimize">_</button>
-                    <button class="win-btn" data-action="maximize" aria-label="Maximize">□</button>
-                    <button class="win-btn" data-action="close" aria-label="Close">×</button>
-                </div>
-            </header>
-            <div class="window-body">
-                <p class="terminal-tag">&gt; WHOAMI</p>
-                <p>
-                    I'm a creative developer who loves building fast, memorable web experiences with a mix of modern engineering and nostalgic aesthetics.
-                </p>
-                <h2 class="section-heading">TECH_STACK.DAT</h2>
-                <div class="skill-list">
-                    <div class="skill-item">
-                        <span>HTML / CSS / JS</span>
-                        <div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div>
+        <!-- Stage 2: Curiosity (Interactive Field Notes) -->
+        <section id="focus" class="section-wrap border-top">
+            <div class="section-head">
+                <span class="section-num mono">01 /</span>
+                <h2>What keeps my tabs open</h2>
+            </div>
+            <p class="section-intro">Select a topic to read the short version of why I care about it.</p>
+
+            <div class="notes-list" role="region" aria-label="Technical interests">
+                <details class="note-item" open>
+                    <summary>
+                        <span class="note-index mono">a.</span>
+                        <span class="note-title">Systems Engineering &amp; Linux</span>
+                        <span class="note-toggle mono" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="note-body">
+                        <p>Memory layout, scheduling, filesystems, and why something works the way it does at the syscall level. I like reading docs first and guessing second.</p>
                     </div>
-                    <div class="skill-item">
-                        <span>REACT / NEXT.JS</span>
-                        <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+                </details>
+
+                <details class="note-item">
+                    <summary>
+                        <span class="note-index mono">b.</span>
+                        <span class="note-title">Cybersecurity &amp; Defensive Security</span>
+                        <span class="note-toggle mono" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="note-body">
+                        <p>Less movie-hacker green rain, more threat modeling, sane defaults, least privilege, and understanding how small assumptions turn into real vulnerabilities.</p>
                     </div>
-                    <div class="skill-item">
-                        <span>NODE.JS / PYTHON</span>
-                        <div class="skill-bar"><div class="skill-fill" style="width: 75%;"></div></div>
+                </details>
+
+                <details class="note-item">
+                    <summary>
+                        <span class="note-index mono">c.</span>
+                        <span class="note-title">Performance Engineering</span>
+                        <span class="note-toggle mono" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="note-body">
+                        <p>Measuring before optimizing. Profiling bottlenecks, cutting unnecessary allocations, and respecting the user's CPU and battery.</p>
                     </div>
-                    <div class="skill-item">
-                        <span>UI / PIXEL DESIGN</span>
-                        <div class="skill-bar"><div class="skill-fill" style="width: 85%;"></div></div>
+                </details>
+
+                <details class="note-item">
+                    <summary>
+                        <span class="note-index mono">d.</span>
+                        <span class="note-title">Local AI &amp; LLM Experimentation</span>
+                        <span class="note-toggle mono" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="note-body">
+                        <p>Running models locally, inspecting quantization trade-offs, latency, and practical tooling—without sending every prompt to someone else's server.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- Stage 3: Understanding (Environment & Philosophy) -->
+        <section id="environment" class="section-wrap border-top">
+            <div class="section-head">
+                <span class="section-num mono">02 /</span>
+                <h2>Environment &amp; philosophy</h2>
+            </div>
+
+            <div class="env-grid">
+                <div class="env-spec mono">
+                    <div class="env-row">
+                        <span class="env-key">os</span>
+                        <span class="env-val">CachyOS Linux</span>
+                    </div>
+                    <div class="env-row">
+                        <span class="env-key">editor</span>
+                        <span class="env-val">Neovim <span class="muted">(yes, still using it)</span></span>
+                    </div>
+                    <div class="env-row">
+                        <span class="env-key">shell</span>
+                        <span class="env-val">Zsh</span>
+                    </div>
+                    <div class="env-row">
+                        <span class="env-key">terminal</span>
+                        <span class="env-val">WezTerm</span>
+                    </div>
+                    <div class="env-row">
+                        <span class="env-key">workflow</span>
+                        <span class="env-val">Terminal-first, docs-open</span>
+                    </div>
+                    <div class="env-row">
+                        <span class="env-key">open-source</span>
+                        <span class="env-val">Learning &amp; building in public</span>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- Window: PROJECTS/ -->
-        <section class="window window-wide" id="win-projects" data-win="projects" style="top: 12%; left: 22%;">
-            <header class="window-bar">
-                <span class="window-title">C:\PORTFOLIO\PROJECTS\</span>
-                <div class="window-controls">
-                    <button class="win-btn" data-action="minimize" aria-label="Minimize">_</button>
-                    <button class="win-btn" data-action="maximize" aria-label="Maximize">□</button>
-                    <button class="win-btn" data-action="close" aria-label="Close">×</button>
-                </div>
-            </header>
-            <div class="window-body">
-                <p class="terminal-tag">&gt; DIR /W — 3 ITEMS FOUND</p>
-                <div class="project-grid">
-                    <article class="project-card">
-                        <div class="project-card-head">01_NEON_TRACKER</div>
-                        <p>A minimal habit and task tracker with keyboard-first navigation and local storage sync.</p>
-                        <div class="tag-row">
-                            <span class="tag">JS</span>
-                            <span class="tag">CSS</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="retro-link">LIVE &gt;</a>
-                            <a href="#" class="retro-link">GITHUB &gt;</a>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-head">02_SYNTH_BOARD</div>
-                        <p>Browser-based retro synth and beat pad built with the Web Audio API and pixel controls.</p>
-                        <div class="tag-row">
-                            <span class="tag">WEB AUDIO</span>
-                            <span class="tag">CANVAS</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="retro-link">LIVE &gt;</a>
-                            <a href="#" class="retro-link">GITHUB &gt;</a>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-head">03_PORTFOLIO_OS</div>
-                        <p>This very website — a draggable vaporwave OS desktop built with zero frameworks.</p>
-                        <div class="tag-row">
-                            <span class="tag">HTML</span>
-                            <span class="tag">VANILLA JS</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="retro-link">LIVE &gt;</a>
-                            <a href="#" class="retro-link">GITHUB &gt;</a>
-                        </div>
-                    </article>
+                <div class="env-notes">
+                    <p>
+                        I prefer tools I can read, configure, and fix when they break—which is usually right before I actually need them.
+                    </p>
+                    <p>
+                        Most of my best lessons have come from debugging something trivial for an hour, reading the documentation I skipped at minute two, and keeping the fix simple.
+                    </p>
+                    <p class="mono muted small-note">
+                        hint: try typing <code>:q</code> or pressing <code>/</code> anywhere on this page.
+                    </p>
                 </div>
             </div>
         </section>
 
-        <!-- Window: RESUME.TXT -->
-        <section class="window" id="win-resume" data-win="resume" style="top: 16%; left: 28%;">
-            <header class="window-bar">
-                <span class="window-title">RESUME.TXT</span>
-                <div class="window-controls">
-                    <button class="win-btn" data-action="minimize" aria-label="Minimize">_</button>
-                    <button class="win-btn" data-action="maximize" aria-label="Maximize">□</button>
-                    <button class="win-btn" data-action="close" aria-label="Close">×</button>
-                </div>
-            </header>
-            <div class="window-body">
-                <p class="terminal-tag">&gt; CAT RESUME.TXT</p>
-                <div class="resume-block">
-                    <h2 class="section-heading">EXPERIENCE</h2>
-                    <p><strong>Frontend Developer</strong> — Studio / Company (2024–Present)</p>
-                    <p class="muted">Built responsive web apps, interactive dashboards, and design systems.</p>
-                </div>
-                <div class="resume-block">
-                    <h2 class="section-heading">EDUCATION</h2>
-                    <p><strong>B.S. in Computer Science</strong> — University Name (2021–2025)</p>
-                </div>
-                <div class="btn-row">
-                    <a href="#" class="retro-btn primary">DOWNLOAD PDF</a>
-                </div>
+        <!-- Stage 4: Evidence (Expandable Engineering Logs) -->
+        <section id="work" class="section-wrap border-top">
+            <div class="section-head">
+                <span class="section-num mono">03 /</span>
+                <h2>Selected work &amp; engineering logs</h2>
+            </div>
+            <p class="section-intro">
+                Real repositories from <a class="inline-link" href="https://github.com/N1VD55P" target="_blank" rel="noopener noreferrer">github.com/N1VD55P</a>. Click any entry to expand notes and jump to the source.
+            </p>
+
+            <div class="logs-list">
+                <details class="log-item">
+                    <summary class="log-summary">
+                        <div class="log-meta mono">
+                            <span class="log-id">LOG_01</span>
+                            <span class="log-tag">Defensive Security</span>
+                        </div>
+                        <h3 class="log-title">Airport-ATC-security-DoS-mitigation-tool</h3>
+                        <p class="log-one-liner">DoS mitigation tooling built around airport ATC communication security concepts.</p>
+                        <span class="log-expand mono">Expand notes &darr;</span>
+                    </summary>
+                    <div class="log-body">
+                        <dl class="log-dl">
+                            <div>
+                                <dt class="mono">Focus</dt>
+                                <dd>Defensive security, availability protection, and DoS mitigation workflows.</dd>
+                            </div>
+                            <div>
+                                <dt class="mono">Related Context</dt>
+                                <dd>Pairs with security attack-and-defense coursework (see forked <code>Airport-Communications-Security</code>).</dd>
+                            </div>
+                            <div>
+                                <dt class="mono">Source</dt>
+                                <dd><a class="inline-link mono" href="https://github.com/N1VD55P/Airport-ATC-security-DoS-mitigation-tool" target="_blank" rel="noopener noreferrer">github.com/N1VD55P/Airport-ATC-security-DoS-mitigation-tool &nearr;</a></dd>
+                            </div>
+                        </dl>
+                    </div>
+                </details>
+
+                <details class="log-item">
+                    <summary class="log-summary">
+                        <div class="log-meta mono">
+                            <span class="log-id">LOG_02</span>
+                            <span class="log-tag">TypeScript</span>
+                        </div>
+                        <h3 class="log-title">iot</h3>
+                        <p class="log-one-liner">TypeScript repository exploring IoT-related application logic and tooling.</p>
+                        <span class="log-expand mono">Expand notes &darr;</span>
+                    </summary>
+                    <div class="log-body">
+                        <dl class="log-dl">
+                            <div>
+                                <dt class="mono">Stack</dt>
+                                <dd>TypeScript</dd>
+                            </div>
+                            <div>
+                                <dt class="mono">Source</dt>
+                                <dd><a class="inline-link mono" href="https://github.com/N1VD55P/iot" target="_blank" rel="noopener noreferrer">github.com/N1VD55P/iot &nearr;</a></dd>
+                            </div>
+                        </dl>
+                    </div>
+                </details>
+
+                <details class="log-item">
+                    <summary class="log-summary">
+                        <div class="log-meta mono">
+                            <span class="log-id">LOG_03</span>
+                            <span class="log-tag">Dart</span>
+                        </div>
+                        <h3 class="log-title">quickcart</h3>
+                        <p class="log-one-liner">Cart-focused application repository written in Dart.</p>
+                        <span class="log-expand mono">Expand notes &darr;</span>
+                    </summary>
+                    <div class="log-body">
+                        <dl class="log-dl">
+                            <div>
+                                <dt class="mono">Stack</dt>
+                                <dd>Dart</dd>
+                            </div>
+                            <div>
+                                <dt class="mono">Source</dt>
+                                <dd><a class="inline-link mono" href="https://github.com/N1VD55P/quickcart" target="_blank" rel="noopener noreferrer">github.com/N1VD55P/quickcart &nearr;</a></dd>
+                            </div>
+                        </dl>
+                    </div>
+                </details>
+
+                <details class="log-item">
+                    <summary class="log-summary">
+                        <div class="log-meta mono">
+                            <span class="log-id">LOG_04</span>
+                            <span class="log-tag">Python / Web</span>
+                        </div>
+                        <h3 class="log-title">Other Repositories</h3>
+                        <p class="log-one-liner">Smaller builds &amp; experiments including <code>Joe_project</code> (Python), <code>wecare</code> (EJS), and <code>bookreview</code> (JavaScript).</p>
+                        <span class="log-expand mono">Expand notes &darr;</span>
+                    </summary>
+                    <div class="log-body">
+                        <dl class="log-dl">
+                            <div>
+                                <dt class="mono">Joe_project</dt>
+                                <dd><a class="inline-link mono" href="https://github.com/N1VD55P/Joe_project" target="_blank" rel="noopener noreferrer">Python &nearr;</a></dd>
+                            </div>
+                            <div>
+                                <dt class="mono">wecare</dt>
+                                <dd><a class="inline-link mono" href="https://github.com/N1VD55P/wecare" target="_blank" rel="noopener noreferrer">EJS &nearr;</a></dd>
+                            </div>
+                            <div>
+                                <dt class="mono">bookreview</dt>
+                                <dd><a class="inline-link mono" href="https://github.com/N1VD55P/bookreview" target="_blank" rel="noopener noreferrer">JavaScript &nearr;</a></dd>
+                            </div>
+                            <div>
+                                <dt class="mono">Local AI Exploration (Fork)</dt>
+                                <dd><a class="inline-link mono" href="https://github.com/N1VD55P/gpt-all-local" target="_blank" rel="noopener noreferrer">gpt-all-local &nearr;</a></dd>
+                            </div>
+                        </dl>
+                    </div>
+                </details>
             </div>
         </section>
 
-        <!-- Window: CONTACT.MSG -->
-        <section class="window" id="win-contact" data-win="contact" style="top: 18%; left: 32%;">
-            <header class="window-bar">
-                <span class="window-title">CONTACT.MSG</span>
-                <div class="window-controls">
-                    <button class="win-btn" data-action="minimize" aria-label="Minimize">_</button>
-                    <button class="win-btn" data-action="maximize" aria-label="Maximize">□</button>
-                    <button class="win-btn" data-action="close" aria-label="Close">×</button>
-                </div>
-            </header>
-            <div class="window-body">
-                <p class="terminal-tag">&gt; NEW MESSAGE</p>
-                <form id="contact-form" class="contact-form">
-                    <label>
-                        <span>FROM_NAME:</span>
-                        <input type="text" name="name" placeholder="Jane Doe" required>
-                    </label>
-                    <label>
-                        <span>REPLY_EMAIL:</span>
-                        <input type="email" name="email" placeholder="jane@example.com" required>
-                    </label>
-                    <label>
-                        <span>MESSAGE:</span>
-                        <textarea name="message" rows="3" placeholder="Let's build something cool..." required></textarea>
-                    </label>
-                    <button class="retro-btn primary" type="submit">SEND MESSAGE</button>
-                    <p id="form-status" class="form-status" aria-live="polite"></p>
-                </form>
-                <div class="social-row">
-                    <a href="#" class="retro-link">GITHUB</a>
-                    <a href="#" class="retro-link">LINKEDIN</a>
-                    <a href="mailto:hello@example.com" class="retro-link">EMAIL</a>
-                </div>
+        <!-- Stage 5: Connection -->
+        <section id="contact" class="section-wrap border-top contact-section">
+            <div class="section-head">
+                <span class="section-num mono">04 /</span>
+                <h2>Say hello</h2>
             </div>
-        </section>
-        <!-- Window: ARCHIVE.ZIP -->
-        <section class="window" id="win-archive" data-win="archive" style="top: 15%; left: 34%;">
-            <header class="window-bar">
-                <span class="window-title">ARCHIVE.ZIP</span>
-                <div class="window-controls">
-                    <button class="win-btn" data-action="minimize" aria-label="Minimize">_</button>
-                    <button class="win-btn" data-action="maximize" aria-label="Maximize">□</button>
-                    <button class="win-btn" data-action="close" aria-label="Close">×</button>
-                </div>
-            </header>
-            <div class="window-body">
-                <p class="terminal-tag">&gt; LISTING EXPERIMENTS &amp; OLD BUILDS</p>
-                <div class="resume-block">
-                    <p><strong>2025_PIXEL_CLOCK.HTML</strong> <span class="muted">— 12 KB</span></p>
-                    <p><strong>2025_GRID_SHADERS.JS</strong> <span class="muted">— 24 KB</span></p>
-                    <p><strong>2024_FIRST_SITE.ZIP</strong> <span class="muted">— 180 KB</span></p>
-                </div>
-                <p class="muted">Swap these out with links to your experiments, prototypes, or screenshots.</p>
+            <p class="section-intro">
+                Always up for talking about Linux, systems, defensive security, local models, or open-source ideas.
+            </p>
+            <div class="contact-row">
+                <button id="copy-email" class="btn btn-primary" type="button" data-email="n1vdeepnain@gmail.com">
+                    Copy email
+                </button>
+                <a class="btn btn-ghost" href="https://github.com/N1VD55P" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+                <a class="btn btn-ghost" href="https://www.linkedin.com/in/n1vdeep" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+                <button id="copy-discord" class="btn btn-ghost" type="button" data-discord="_knerd_">
+                    Discord: _knerd_
+                </button>
+                <a class="btn btn-ghost" href="#top">Back to top &uarr;</a>
             </div>
+            <p id="copy-status" class="mono muted copy-status" aria-live="polite"></p>
         </section>
     </main>
 
-    <!-- Start Menu Popup -->
-    <div id="start-menu" class="start-menu" hidden>
-        <div class="start-menu-header">PORTFOLIO_OS</div>
-        <button type="button" data-open="welcome">README.TXT</button>
-        <button type="button" data-open="about">ABOUT.EXE</button>
-        <button type="button" data-open="projects">PROJECTS/</button>
-        <button type="button" data-open="resume">RESUME.TXT</button>
-        <button type="button" data-open="archive">ARCHIVE.ZIP</button>
-        <button type="button" data-open="contact">CONTACT.MSG</button>
-    </div>
-
-    <!-- Bottom Taskbar -->
-    <footer class="taskbar">
-        <button id="start-btn" class="start-btn" type="button">START</button>
-        <div id="taskbar-tabs" class="taskbar-tabs"></div>
-        <button id="sfx-toggle" class="sfx-btn" type="button" aria-pressed="true">SFX: ON</button>
-        <div id="clock" class="clock">00:00</div>
+    <footer class="site-footer section-wrap">
+        <span class="mono muted">&copy; 2026 Navdeep</span>
+        <span class="mono muted">Built with plain HTML, CSS &amp; JS &middot; No trackers</span>
     </footer>
 
-    <script src="script.js"></script>
+    <!-- Lightweight Command Palette -->
+    <dialog id="cmd-palette" class="cmd-palette" aria-label="Quick navigation">
+        <div class="cmd-head">
+            <input id="cmd-input" type="text" placeholder="Jump to section or action..." autocomplete="off" aria-label="Filter commands">
+            <button id="cmd-close" class="cmd-close mono" type="button" aria-label="Close">ESC</button>
+        </div>
+        <ul id="cmd-list" class="cmd-list" role="listbox">
+            <li><button type="button" data-jump="#top">00 / Top</button></li>
+            <li><button type="button" data-jump="#focus">01 / Focus &amp; Interests</button></li>
+            <li><button type="button" data-jump="#environment">02 / Environment &amp; Philosophy</button></li>
+            <li><button type="button" data-jump="#work">03 / Engineering Logs</button></li>
+            <li><button type="button" data-jump="#contact">04 / Contact</button></li>
+            <li><button type="button" data-action="copy-email">Action: Copy Email</button></li>
+        </ul>
+    </dialog>
+
+    <!-- Easter Egg Toast -->
+    <div id="toast" class="toast mono" role="status" aria-live="polite" hidden></div>
+
+    <script src="js/script.js"></script>
 </body>
 </html>
